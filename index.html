@@ -147,10 +147,13 @@ body.pv #print{display:block;background:#e9ecea;min-height:100vh;padding:0 0 30p
 <script>
 /* বিষয়ের তালিকা: নতুন বিষয়ের data ফাইল যোগ হলে ready:true করতে হবে */
 const SUBJECTS=[
- {id:"physics",name:["পদার্থবিজ্ঞান","Physics"],file:"data-physics.js",ready:true},
- {id:"chemistry",name:["রসায়ন","Chemistry"],file:"data-chemistry.js",ready:false},
- {id:"math",name:["উচ্চতর গণিত","Higher Math"],file:"data-math.js",ready:false},
- {id:"biology",name:["জীববিজ্ঞান","Biology"],file:"data-biology.js",ready:false}
+ {id:"physics",ic:"⚛️",name:["পদার্থবিজ্ঞান","Physics"],papers:2,file:"data-physics.js",ready:true},
+ {id:"chemistry",ic:"🧪",name:["রসায়ন","Chemistry"],papers:2,file:"data-chemistry.js",ready:false},
+ {id:"biology",ic:"🧬",name:["জীববিজ্ঞান","Biology"],papers:2,file:"data-biology.js",ready:false},
+ {id:"math",ic:"📐",name:["উচ্চতর গণিত","Higher Math"],papers:2,file:"data-math.js",ready:false},
+ {id:"ict",ic:"💻",name:["তথ্য ও যোগাযোগ প্রযুক্তি","ICT"],papers:1,file:"data-ict.js",ready:false},
+ {id:"bangla",ic:"📚",name:["বাংলা","Bangla"],papers:2,file:"data-bangla.js",ready:false},
+ {id:"english",ic:"🔤",name:["ইংরেজি","English"],papers:2,file:"data-english.js",ready:false}
 ];
 const SUB=(()=>{let v=null;try{v=localStorage.getItem("hscmcq_subject")}catch(e){}
  return SUBJECTS.find(s=>s.id===v&&s.ready)||SUBJECTS.find(s=>s.ready)})();
@@ -2453,7 +2456,7 @@ if(!CHM[S.ch])S.ch=CH[0].id;
  let ch=false;const st={};Object.keys(S.stats).forEach(k=>{const nk=m(k);if(nk!==k)ch=true;st[nk]=S.stats[k]});S.stats=st;
  const fx=a=>a.map(x=>{const y=m(x);if(y!==x)ch=true;return y}).filter(x=>QM[x]);S.marks=fx(S.marks);S.wrong=fx(S.wrong);if(ch)save()})();
 const UI={
-bn:{app:`HSC ${SUB.name[0]} MCQ`,subject:"বিষয়",soon:"শীঘ্রই",chsub:"বোর্ড ও ভর্তি পরীক্ষার প্রশ্ন (ব্যাখ্যাসহ)",total:"মোট প্রশ্ন",done:"অনুশীলিত",acc:"নির্ভুলতা",
+bn:{app:`HSC ${SUB.name[0]} MCQ`,soon:"শীঘ্রই আসছে",chgSub:"বিষয় বদলাও",pickSub:"বিষয় বেছে নাও",p12:"১ম ও ২য় পত্র",p1:"একটি পত্র",paperL:"পত্র",search:"প্রশ্ন খোঁজো",searchP:"যেমন: ভেক্টর, কু.বো., টর্ক",first50:"প্রথম ৫০টি দেখানো হচ্ছে",chsub:"বোর্ড ও ভর্তি পরীক্ষার প্রশ্ন (ব্যাখ্যাসহ)",total:"মোট প্রশ্ন",done:"অনুশীলিত",acc:"নির্ভুলতা",
 practice:"অনুশীলন",practiceS:"উত্তর দিলেই ব্যাখ্যা",test:"মডেল টেস্ট",testS:"সময় ধরে পরীক্ষা",wrong:"ভুলের খাতা",wrongS:"ভুল প্রশ্ন আবার",marks:"বুকমার্ক",marksS:"সংরক্ষিত প্রশ্ন",paper:"প্রশ্নপত্র তৈরি",paperS:"প্রিন্ট বা PDF করার জন্য প্রশ্নপত্র ও উত্তরপত্র",
 bytopic:"টপিক অনুযায়ী অগ্রগতি",chapter:"অধ্যায়",topics:"টপিক",source:"প্রশ্নের উৎস",all:"সব",board:"বোর্ড",admission:"ভর্তি পরীক্ষা",diff:"কঠিনতা",d1:"সহজ",d2:"মাঝারি",d3:"কঠিন",count:"প্রশ্ন সংখ্যা",start:"শুরু করো",
 avail:"টি প্রশ্ন পাওয়া গেছে",shuffle:"প্রশ্ন এলোমেলো",neg:"নেগেটিভ মার্কিং (−০.২৫)",time:"সময় (মিনিট)",ans:"উত্তর",exp:"ব্যাখ্যা",next:"পরবর্তী",prev:"পূর্ববর্তী",finish:"শেষ করো",submit:"জমা দাও",
@@ -2461,7 +2464,7 @@ correct:"সঠিক!",incorrect:"ভুল হয়েছে",addedExp:"এ�
 noWrong:"ভুলের খাতা খালি। অনুশীলন বা টেস্টে ভুল করা প্রশ্ন এখানে জমা হবে।",noMarks:"কোনো বুকমার্ক নেই। প্রশ্নের পাশের ☆ চাপলে এখানে জমা হবে।",confirmSubmit:"পরীক্ষা জমা দিতে চাও?",
 inst:"প্রতিষ্ঠানের নাম",exam:"পরীক্ষার নাম",sets:"সেট সংখ্যা",shuffleOpt:"অপশনের ক্রমও এলোমেলো",withKey:"উত্তরপত্র যুক্ত করো",withExp:"ব্যাখ্যাসহ উত্তরপত্র",withSrc:"প্রশ্নের উৎস দেখাও",setMode:"সেটগুলোর প্রশ্ন",bothLang:"বাংলা ও English (একই প্রশ্ন)",sameQNote:"বাংলা ও ইংরেজি মাধ্যমের প্রশ্নপত্রে হুবহু একই প্রশ্ন, একই ক্রম ও একই উত্তর থাকবে। সেটিং না বদলে শুধু ভাষা বদলালেও আগের প্রশ্নগুলোই থাকবে; নতুন প্রশ্ন চাইলে 'নতুন প্রশ্ন বাছাই' চাপুন।",newPick:"নতুন প্রশ্ন বাছাই",setSame:"একই প্রশ্ন (ক্রম ভিন্ন)",setDiff:"ভিন্ন ভিন্ন প্রশ্ন",notEnough:"ভিন্ন প্রশ্নের জন্য যথেষ্ট প্রশ্ন নেই; প্রতি সেটে প্রশ্ন কমে যাবে।",docx:"Word ফাইল (.docx) ডাউনলোড",docxMaking:"Word ফাইল তৈরি হচ্ছে…",docxFail:"এখানে সরাসরি ডাউনলোড চালু নেই। ফাইলটি Chrome-এ বা অ্যাপে খুলে আবার চেষ্টা করুন।",paperLang:"প্রশ্নপত্রের ভাষা",make:"প্রশ্নপত্র তৈরি করো",printBtn:"প্রিন্ট / PDF",printFail:"এখানে সরাসরি প্রিন্ট চালু নেই। ফাইলটি Chrome-এ খুলে এই বোতাম চাপুন, অথবা Chrome মেনু ⋮ → শেয়ার → প্রিন্ট বেছে নিন।",
 layoutH:"পৃষ্ঠা ও Word ফাইল",perPage:"এক পৃষ্ঠায় কয়টি প্রশ্নপত্র",pgSize:"কাগজের মাপ",orient:"পৃষ্ঠার দিক",portrait:"পোর্ট্রেট (খাড়া)",landscape:"ল্যান্ডস্কেপ (আড়াআড়ি)",wfont:"Word ফাইলের বাংলা ফন্ট",fBijoy:"SutonnyMJ (বিজয়)",fUni:"ইউনিকোড (Nirmala/Kalpurush)",fontNote:"SutonnyMJ বেছে নিলে বাংলা লেখা বিজয় কোডে থাকবে, তাই Word-এ বিজয় দিয়ে সরাসরি এডিট করা যাবে; ইংরেজি অংশ Times New Roman-এ এবং সমীকরণ Word Equation হিসেবে থাকবে। কম্পিউটারে SutonnyMJ ফন্ট ইনস্টল থাকতে হবে।",cls:"শ্রেণি",subj:"বিষয়",clsL:"শ্রেণি",subjL:"বিষয়",nameLine:"নাম ও রোল লেখার ঘর",nameL:"নাম",rollL:"রোল",perPageNote:"একাধিক বেছে নিলে পৃষ্ঠাটি ততগুলো কলামে ভাগ হবে এবং সেটগুলো একটির পর একটি কলামে বসবে (৩টি হলে Legal ল্যান্ডস্কেপ সবচেয়ে মানানসই)।",printHint:"প্রিন্ট উইন্ডোতে 'Save as PDF' বেছে নিলে PDF ফাইল হিসেবেও সংরক্ষণ করা যাবে।",fullMarks:"পূর্ণমান",timeL:"সময়",min:"মিনিট",set:"সেট",key:"উত্তরপত্র",reset:"অগ্রগতি মুছে ফেলো",resetQ:"সব অগ্রগতি, ভুলের খাতা ও বুকমার্ক মুছে যাবে। নিশ্চিত?",of:"এর মধ্যে",score:"প্রাপ্ত নম্বর",showExp:"ব্যাখ্যা দেখো",clear:"বাতিল করো"},
-en:{app:`HSC ${SUB.name[1]} MCQ`,subject:"Subject",soon:"soon",chsub:"Board & admission questions with explanations",total:"Questions",done:"Practised",acc:"Accuracy",
+en:{app:`HSC ${SUB.name[1]} MCQ`,soon:"Coming soon",chgSub:"Change subject",pickSub:"Choose a subject",p12:"1st & 2nd paper",p1:"Single paper",paperL:"Paper",search:"Search questions",searchP:"e.g. vector, torque",first50:"showing the first 50",chsub:"Board & admission questions with explanations",total:"Questions",done:"Practised",acc:"Accuracy",
 practice:"Practice",practiceS:"Instant answer & explanation",test:"Model test",testS:"Timed exam",wrong:"Mistake book",wrongS:"Retry wrong ones",marks:"Bookmarks",marksS:"Saved questions",paper:"Question paper",paperS:"Build a printable paper with answer key (print or PDF)",
 bytopic:"Progress by topic",chapter:"Chapter",topics:"Topics",source:"Source",all:"All",board:"Board",admission:"Admission",diff:"Difficulty",d1:"Easy",d2:"Medium",d3:"Hard",count:"Number of questions",start:"Start",
 avail:" questions available",shuffle:"Shuffle questions",neg:"Negative marking (−0.25)",time:"Time (minutes)",ans:"Answer",exp:"Explanation",next:"Next",prev:"Previous",finish:"Finish",submit:"Submit",
@@ -2494,23 +2497,41 @@ const chName=(c,lg)=>li(c.title,lg);
 
 function header(title,extra=""){return `<header class="top">${title?`<button class="iconbtn" onclick="go('home')">${L().back}</button>`:""}<h1>${title||L().app}</h1>${extra}
 <div class="lang"><button class="${S.lang==="bn"?"on":""}" onclick="setLang('bn')">বাংলা</button><button class="${S.lang==="en"?"on":""}" onclick="setLang('en')">EN</button></div></header>`}
-let route="home",routeArg=null;
+let route=(()=>{try{return localStorage.getItem("hscmcq_subject")?"home":"subjects"}catch(e){return "home"}})(),routeArg=null;
 function setLang(l){S.lang=l;store.set("lang",l);document.documentElement.lang=l;render()}
 function go(r,a){if(run&&run.timer&&r!=="test"){clearInterval(run.timer)}route=r;routeArg=a;render();window.scrollTo(0,0)}
 
 function typeset(el){try{renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false,strict:'ignore'})}catch(e){}}
-function render(){({home,setup,practice:practiceV,test:testV,result:resultV,list:listV,paper:paperV})[route]();typeset(app)}
+function render(){({home,subjects:subjectsV,search:searchV,setup,practice:practiceV,test:testV,result:resultV,list:listV,paper:paperV})[route]();typeset(app)}
 
-function setSub(id){if(id===SUB.id)return;try{localStorage.setItem("hscmcq_subject",id)}catch(e){}location.reload()}
-const subBar=()=>`<label class="f" style="margin-top:0">${L().subject}</label><div class="chips" style="margin-bottom:14px">${SUBJECTS.map(s=>`<button class="chip ${s.id===SUB.id?"on":""}" ${s.ready?`onclick="setSub('${s.id}')"`:'disabled style="opacity:.55;cursor:default"'}>${li(s.name)}${s.ready?"":` (${L().soon})`}</button>`).join("")}</div>`;
+function setSub(id){try{localStorage.setItem("hscmcq_subject",id)}catch(e){}if(id===SUB.id)go("home");else location.reload()}
+const subBar=()=>`<div class="row" style="margin-bottom:14px"><b style="font-size:17px">${SUB.ic} ${li(SUB.name)}</b><button class="chip" onclick="go('subjects')">${L().chgSub}</button></div>
+<button class="btn ghost" style="margin:0 0 14px;text-align:left;font-weight:500;padding:10px 12px" onclick="go('search')">🔍 ${L().search}</button>`;
+function subjectsV(){
+ app.innerHTML=header(L().pickSub)+`<main><div class="grid">${SUBJECTS.map(s=>`<button class="tile" ${s.ready?`onclick="setSub('${s.id}')"`:'disabled style="opacity:.6;cursor:default"'}><span class="ic">${s.ic}</span><b>${li(s.name)}</b><span>${s.ready?(s.papers>1?L().p12:L().p1):L().soon}</span></button>`).join("")}</div></main>`}
+/* সার্চ */
+const nrm=t=>String(t).normalize("NFC").toLowerCase().replace(/<[^>]+>/g," ").replace(/⟦F:[^⟧]+⟧/g," ").replace(/\s+/g," ");
+let SQ="",SIDX=null,STM=0;
+function searchV(){
+ app.innerHTML=header(L().search)+`<main><input type="text" id="sq" placeholder="${L().searchP}" value="${esc(SQ)}" oninput="SQ=this.value;clearTimeout(STM);STM=setTimeout(searchR,200)"><div id="sr" style="margin-top:12px"></div></main>`;
+ searchR();$("#sq").focus()}
+function searchR(){const el=$("#sr");if(!el)return;
+ const w=nrm(SQ).split(" ").filter(Boolean);if(w.join("").length<2){el.innerHTML="";return}
+ if(!SIDX)SIDX=Q.map(q=>nrm([q.q.join(" "),q.o.map(o=>o.join(" ")).join(" "),q.src.join(" "),T[q.t]?T[q.t].join(" "):"",CHM[q.c].title.join(" ")].join(" ")));
+ const hit=Q.filter((q,i)=>w.every(x=>SIDX[i].includes(x)));
+ el.innerHTML=`<div style="font-size:13px;color:var(--mute);margin-bottom:8px">${num(hit.length)}${S.lang==="bn"?" ":""}${L().avail}${hit.length>50?" · "+L().first50:""}</div>`+hit.slice(0,50).map(q=>`<div class="card" style="cursor:pointer" onclick="startRun('practice',['${q.id}'])"><div class="qhead"><span class="tag">${esc(li(CHM[q.c].short))}</span>${li(q.src)?`<span class="tag">${esc(li(q.src))}</span>`:""}</div><div>${li(q.q)}</div></div>`).join("");typeset(el)}
+/* পত্র বাছাই */
+const PAPERS=[...new Set(CH.map(c=>c.paper[0]))];
+const paperBar=()=>PAPERS.length<2?"":`<label class="f" style="margin-top:0">${L().paperL}</label><div class="chips" style="margin-bottom:12px">${PAPERS.map((p,i)=>`<button class="chip ${CHM[S.ch].paper[0]===p?"on":""}" onclick="setPaper(${i})">${li(CH.find(c=>c.paper[0]===p).paper)}</button>`).join("")}</div>`;
+function setPaper(i){if(CHM[S.ch].paper[0]!==PAPERS[i])setCh(CH.find(c=>c.paper[0]===PAPERS[i]).id)}
 function home(){
  const CQ0=Q.filter(q=>q.c===S.ch);let att=0,a=0,c=0;CQ0.forEach(q=>{const s=S.stats[q.id];if(s){att++;a+=s.a;c+=s.c}});
  const acc=a?Math.round(c*100/a):0;
  const C=CHM[S.ch];const CQ=Q.filter(q=>q.c===C.id);
- const chips=CH.map(c=>`<button class="chip ${c.id===S.ch?"on":""}" onclick="setCh('${c.id}')">${li(c.short)}</button>`).join("");
+ const chips=CH.filter(c=>c.paper[0]===CHM[S.ch].paper[0]).map(c=>`<button class="chip ${c.id===S.ch?"on":""}" onclick="setCh('${c.id}')">${li(c.short)}</button>`).join("");
  let topicRows=chTopics([C.id]).map(k=>{const qs=Q.filter(q=>q.t===k);let ta=0,tc=0;qs.forEach(q=>{const s=S.stats[q.id];if(s){ta+=s.a;tc+=s.c}});
   const p=ta?Math.round(tc*100/ta):0;return `<div style="margin:10px 0"><div class="row"><span>${li(T[k])}</span><span style="color:var(--mute)">${ta?num(p)+"%":"—"} · ${num(qs.length)}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join("");
- app.innerHTML=header()+`<main>${subBar()}
+ app.innerHTML=header()+`<main>${subBar()}${paperBar()}
  <label class="f" style="margin-top:0">${L().chapter}</label><div class="chips" style="margin-bottom:12px">${chips}</div>
  <div class="card hero"><h2>${chName(C)}</h2><p>${li(C.paper)} · ${L().chsub}</p>
  <div class="stats"><div class="stat"><b>${num(CQ.length)}</b><span>${L().total}</span></div><div class="stat"><b>${num(att)}</b><span>${L().done}</span></div><div class="stat"><b>${a?num(acc)+"%":"—"}</b><span>${L().acc}</span></div></div></div>
